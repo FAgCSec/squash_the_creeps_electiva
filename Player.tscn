@@ -1,0 +1,185 @@
+[gd_scene load_steps=17 format=3 uid="uid://dsg2w2pxbtxpj"]
+
+[ext_resource type="Script" uid="uid://bt0gbjqdcejsu" path="res://Player.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://dolueyckipny0" path="res://art/player.glb" id="2"]
+
+[sub_resource type="SphereShape3D" id="1"]
+radius = 0.792278
+
+[sub_resource type="StandardMaterial3D" id="ParticleMaterial"]
+albedo_color = Color(1, 0.2, 0.1, 1)
+emission_enabled = true
+emission = Color(1, 0.3, 0, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="SphereMesh" id="ParticleSphereMesh"]
+material = SubResource("ParticleMaterial")
+radius = 0.05
+height = 0.1
+
+[sub_resource type="Gradient" id="ParticleGradient"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 0.3, 0, 1, 1, 0.5, 0.1, 0.8, 1, 0.2, 0, 0)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcess"]
+direction = Vector3(0, 1, 0)
+spread = 45.0
+initial_velocity_min = 1.0
+initial_velocity_max = 2.5
+gravity = Vector3(0, -1, 0)
+scale_min = 0.5
+scale_max = 1.5
+color_ramp = SubResource("ParticleGradient")
+
+[sub_resource type="StandardMaterial3D" id="DoubleJumpParticleMaterial"]
+albedo_color = Color(0.1, 0.5, 1, 1)
+emission_enabled = true
+emission = Color(0, 0.7, 1, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="SphereMesh" id="DoubleJumpParticleSphereMesh"]
+material = SubResource("DoubleJumpParticleMaterial")
+radius = 0.05
+height = 0.1
+
+[sub_resource type="Gradient" id="DoubleJumpParticleGradient"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0, 0.7, 1, 1, 0.3, 0.8, 1, 0.8, 0.1, 0.5, 1, 0)
+
+[sub_resource type="ParticleProcessMaterial" id="DoubleJumpParticleProcess"]
+direction = Vector3(0, 1, 0)
+spread = 45.0
+initial_velocity_min = 1.0
+initial_velocity_max = 2.5
+gravity = Vector3(0, -1, 0)
+scale_min = 0.5
+scale_max = 1.5
+color_ramp = SubResource("DoubleJumpParticleGradient")
+
+[sub_resource type="CylinderShape3D" id="2"]
+height = 0.1438
+radius = 0.907607
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_76fa1"]
+height = 0.144
+radius = 0.2
+
+[sub_resource type="Animation" id="3"]
+length = 1.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot/Character:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.22, 0.7, 1.18),
+"transitions": PackedFloat32Array(0.435275, 2.21914, 1),
+"update": 0,
+"values": [Vector3(0, 0.329753, 0), Vector3(0, 0.660351, 0), Vector3(0, 0.349734, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot/Character:rotation_degrees")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1, 0.46, 1.18),
+"transitions": PackedFloat32Array(0.482968, 0.535887, 1),
+"update": 0,
+"values": [Vector3(-5.0326, 0, 0), Vector3(10, 0, 0), Vector3(-10, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_aq6tr"]
+_data = {
+&"float": SubResource("3")
+}
+
+[node name="Player" type="CharacterBody3D"]
+collision_mask = 2147483654
+script = ExtResource("1")
+
+[node name="Pivot" type="Node3D" parent="."]
+
+[node name="Character" parent="Pivot" instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 0.987214, 0.1594, 0, -0.1594, 0.987214, 0, 0.348069, 0)
+
+[node name="CollisionShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.771765, 0)
+shape = SubResource("1")
+
+[node name="MobDetector" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape" type="CollisionShape3D" parent="MobDetector"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.06491, 0)
+shape = SubResource("2")
+
+[node name="CollisionShape2" type="CollisionShape3D" parent="MobDetector"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.455268, 0.95, 1.1423)
+shape = SubResource("CylinderShape3D_76fa1")
+
+[node name="CollisionShape3" type="CollisionShape3D" parent="MobDetector"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.716365, 0.95, 1.71889)
+shape = SubResource("CylinderShape3D_76fa1")
+
+[node name="CollisionShape4" type="CollisionShape3D" parent="MobDetector"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.730546, 0.95, 1.69713)
+shape = SubResource("CylinderShape3D_76fa1")
+
+[node name="CollisionShape5" type="CollisionShape3D" parent="MobDetector"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45857, 0.95, 1.15318)
+shape = SubResource("CylinderShape3D_76fa1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+callback_mode_process = 0
+libraries = {
+&"": SubResource("AnimationLibrary_aq6tr")
+}
+autoplay = "float"
+
+[node name="RageModeParticles" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+visible = false
+emitting = true
+amount = 30
+lifetime = 1.5
+explosiveness = 0.2
+randomness = 0.5
+process_material = SubResource("ParticleProcess")
+visibility_aabb = AABB(-2, -2, -2, 4, 4, 4)
+draw_pass_1 = SubResource("ParticleSphereMesh")
+
+[node name="RageModeLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+visible = false
+light_color = Color(1, 0.3, 0, 1)
+light_energy = 2.0
+omni_range = 3.0
+omni_attenuation = 2.0
+
+[node name="DoubleJumpParticles" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+visible = false
+emitting = true
+amount = 30
+lifetime = 1.5
+explosiveness = 0.2
+randomness = 0.5
+process_material = SubResource("DoubleJumpParticleProcess")
+visibility_aabb = AABB(-2, -2, -2, 4, 4, 4)
+draw_pass_1 = SubResource("DoubleJumpParticleSphereMesh")
+
+[node name="DoubleJumpLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+visible = false
+light_color = Color(0, 0.7, 1, 1)
+light_energy = 2.0
+omni_range = 3.0
+omni_attenuation = 2.0
+
+[connection signal="body_entered" from="MobDetector" to="." method="_on_MobDetector_body_entered"]

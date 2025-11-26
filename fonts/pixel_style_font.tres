@@ -1,0 +1,15 @@
+[gd_resource type="SystemFont" format=3]
+
+[resource]
+font_names = PackedStringArray("Courier New", "Consolas", "Fixedsys", "Terminal", "MS Gothic")
+font_weight = 700
+antialiasing = 0
+subpixel_positioning = 0
+multichannel_signed_distance_field = false
+msdf_pixel_range = 8
+msdf_size = 64
+allow_system_fallback = true
+generate_mipmaps = false
+force_autohinter = true
+hinting = 0
+oversampling = 1.0
